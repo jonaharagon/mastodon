@@ -34,6 +34,7 @@ import {
   usePublicFeedsLink,
 } from './hooks';
 import { ListSection } from './list_section';
+import { DonateNavigationLink } from './local_branding';
 import { DisabledAccountBanner, LoggedOutInfo } from './logged_out_info';
 import { NavigationLink } from './navigation_link';
 import classes from './styles.module.scss';
@@ -220,6 +221,8 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
               </ListSection>
             )}
 
+            <DonateNavigationLink />
+
             {isManager && (
               <NavigationLink
                 withDivider
@@ -279,6 +282,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
               </NavigationLink>
             )}
             {publicFeeds}
+            <DonateNavigationLink />
           </ul>
           <div className={classes.loggedOutContent}>
             {disabledAccountId ? <DisabledAccountBanner /> : <LoggedOutInfo />}

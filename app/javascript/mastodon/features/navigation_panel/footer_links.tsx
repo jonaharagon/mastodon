@@ -13,6 +13,7 @@ import {
 } from '@/mastodon/initial_state';
 
 import classes from './footer_links.module.scss';
+import { LocalFooterLinks, LocalFooterSection } from './local_branding';
 
 export const FooterLinks: React.FC<{
   multiColumn?: boolean;
@@ -79,8 +80,11 @@ export const FooterLinks: React.FC<{
               </NavLink>
             </li>
           )}
+          <LocalFooterLinks />
         </ul>
       </section>
+
+      <LocalFooterSection />
 
       <section>
         <h2 className={classes.heading}>{`Mastodon v${version}`}</h2>
